@@ -15,9 +15,38 @@ namespace AgentApi.Datas
             base.OnModelCreating(modelBuilder);
 
             modelBuilder.Entity<ConversationData>()
+                .Property(c => c.Title)
+                .HasMaxLength(200)
+                .IsRequired();
+
+            modelBuilder.Entity<ConversationData>()
+                .Property(c => c.CreatedAt)
+                .HasColumnType("timestamp with time zone");
+
+            modelBuilder.Entity<ConversationData>()
+                .Property(c => c.UpdatedAt)
+                .HasColumnType("timestamp with time zone");
+
+            modelBuilder.Entity<ConversationData>()
+                .HasIndex(c => c.UpdatedAt);
+
+            modelBuilder.Entity<ConversationData>()
                 .HasMany(c => c.MessageDatas)
                 .WithOne()
-                .HasForeignKey(m => m.ConversationId);
+                .HasForeignKey(m => m.ConversationId)
+                .OnDelete(DeleteBehavior.Cascade);
+
+            modelBuilder.Entity<MessageData>()
+                .Property(m => m.Message)
+                .IsRequired();
+
+            modelBuilder.Entity<MessageData>()
+                .Property(m => m.CreatedAt)
+                .HasColumnType("timestamp with time zone");
+
+            modelBuilder.Entity<MessageData>()
+                .HasIndex(m => new { m.ConversationId, m.Sequence })
+                .IsUnique();
         }
     }
 }

@@ -1,8 +1,8 @@
 const baseUrl = (import.meta.env.VITE_API_BASE_URL || '/api').replace(/\/+$/, '')
-const configuredTimeout = Number(import.meta.env.VITE_API_TIMEOUT_MS || 180_000)
+const configuredTimeout = Number(import.meta.env.VITE_API_TIMEOUT_MS || 360_000)
 const timeoutMs = Number.isFinite(configuredTimeout) && configuredTimeout > 0
   ? configuredTimeout
-  : 180_000
+  : 360_000
 
 export class ApiError extends Error {
   readonly status: number

@@ -30,7 +30,7 @@ Frontend không gọi thẳng Ollama. Cấu hình model và logic điều phối
 
 - `BACKEND_PROXY_TARGET`: mặc định `https://localhost:7101`, khớp `launchSettings.json`.
 - `VITE_API_BASE_URL`: mặc định `/api`.
-- `VITE_API_TIMEOUT_MS`: mặc định 180000 ms cho model chạy CPU.
+- `VITE_API_TIMEOUT_MS`: mặc định 360000 ms cho model chạy CPU.
 - Khởi động lại Vite khi đổi `.env.local`.
 - Mọi biến có tiền tố `VITE_` được đưa ra browser: không đặt secrets vào đó.
 

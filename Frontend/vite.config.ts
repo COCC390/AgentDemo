@@ -16,8 +16,8 @@ export default defineConfig(({ mode }) => {
           changeOrigin: true,
           // Only for the ASP.NET development certificate on localhost.
           secure: false,
-          timeout: 180_000,
-          proxyTimeout: 180_000,
+          timeout: 360_000,
+          proxyTimeout: 360_000,
         },
       },
     },

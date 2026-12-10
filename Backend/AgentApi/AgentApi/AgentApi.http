@@ -1,6 +1,39 @@
-@AgentApi_HostAddress = http://localhost:5080
+@AgentApi_HostAddress = https://localhost:7101
+@conversationId = 1
+@pendingMessageId = 1
 
-GET {{AgentApi_HostAddress}}/weatherforecast/
-Accept: application/json
+### Create a conversation; copy the returned id into conversationId above.
+POST {{AgentApi_HostAddress}}/api/conversations
+Content-Type: application/json
 
-###
+{
+  "title": "Học C#"
+}
+
+### List conversations
+GET {{AgentApi_HostAddress}}/api/conversations?skip=0&take=20
+
+### Conversation metadata
+GET {{AgentApi_HostAddress}}/api/conversations/{{conversationId}}
+
+### Send and persist a message; response includes userMessage and assistantMessage.
+POST {{AgentApi_HostAddress}}/api/conversations/{{conversationId}}/messages
+Content-Type: application/json
+
+{
+  "message": "Mình tên Khánh. Chỉ trả lời xác nhận ngắn gọn."
+}
+
+### Ask using stored history
+POST {{AgentApi_HostAddress}}/api/conversations/{{conversationId}}/messages
+Content-Type: application/json
+
+{
+  "message": "Mình tên gì?"
+}
+
+### Read history, including any unanswered user message
+GET {{AgentApi_HostAddress}}/api/conversations/{{conversationId}}/messages?afterSequence=0&take=100
+
+### Only retry the final unanswered user message after a model failure.
+POST {{AgentApi_HostAddress}}/api/conversations/{{conversationId}}/messages/{{pendingMessageId}}/retry
